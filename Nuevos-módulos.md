@@ -151,42 +151,31 @@ Este archivo contiene el entorno de Bioconda para el módulo. En general, no hac
 
 ### Archivo modules/tool/tests/main.nf.test
 
-En este archivo, añadiremos los tests de [nf-test](https://nf-co.re/docs/contributing/modules#writing-nf-test-tests) para testear nuestro módulo. Hemos creado un repositorio en [Zenodo](https://zenodo.org/records/11119470) con datos que se pueden usar para testear las pipelines. 
+En este archivo, añadiremos los tests de [nf-test](https://nf-co.re/docs/contributing/modules#writing-nf-test-tests) para testear nuestro módulo. Este archivo tiene dos secciones: `when` y `then`. `when` sirve para especificar el input del módulo. Hemos creado un repositorio en [Zenodo](https://zenodo.org/records/11119470) con datos que se pueden usar para testear las pipelines. 
 
 También se pueden utilizar los archivos de prueba que vienen distribuidos por [nf-core](https://github.com/nf-core/test-datasets/tree/modules). En el README, podemos ver los archivos que hay disponibles y una pequeña descripción. Hay que tener en cuenta que estos archivos han sido incluídos como muestras mínimas para comprobar que el código se ejecuta sin fallos y no para obtener resultados significativos. Para acceder a los datos, se puede usar el diccionario `params.test_data` que está definido en el archivo `tests/config/test_data.config`. En caso que se necesitaran unos archivos preprocesados, se puede incluir algún paso previo adicional en el workflow. Por ejemplo, si estamos implementando un módulo para indexar un bam, pero solo tuviéramos fastqs, podríamos primero generar el bam y luego testear si se genera el índice.
 
 En algunos casos, tendremos un módulo que tendrá algún canal del input opcional. Si no queremos incluirlo, podemos pasar una lista vacía (`[]`) en su lugar. 
 
-### Archivo tests/modules/tool/test.yml
-
-Este archivo guarda los md5sums de los archivos generados en los tests para asegurar la consistencia de las ejecuciones. La mejor manera de generarlo, es usando el comando que viene en nf-core tools:
+`then` sirve para especificar los tests que vamos a ejecutar. Como mínimo, todos los tests deben tener las siguientes comprobaciones:
 
 ```
-nf-core modules create-test-yml -t tool/subtool
+assert process.success
 ```
-
-Con esta herramienta, podremos elegir el módulo que queremos testear. Como la herramienta principal ya genera este archivo, pediremos que nos los sobreescriba. 
-
-La función nos ejecutará el test (con el contenedor que elijamos) y registrará el md5sum de todos los archivos que se encuentren en la carpeta. En la herramienta, nos indicará la carpeta temporal donde guarda nextflow los archivos de la ejecución:
+Comprobando que el proceso se ha ejecutado.
 
 ```
-INFO     Running 'cot' test with command:                                                                                                                                           test_yml_builder.py:281
-         nextflow run tests/modules/cot -entry test_cot -c tests/config/nextflow.config --outdir /tmp/tmpulk78b6n                                                                                         
-INFO     Repeating test ...                                                                                                                                                         test_yml_builder.py:284
-INFO     Test workflow finished!                                                                                                                                                    test_yml_builder.py:297
-INFO     Writing to 'tests/modules/cot/test.yml'    
+assert snapshot(process.out).match() 
 ```
 
-Podemos explorar los archivos de esta carpeta para asegurarnos que el programa se ha ejecutado como esperamos. Una vez hemos ejecutado esta herramienta, debemos ir al archivo tests/software/tool/test.yml (que ahora tendrá otros valores) y eliminar aquellas líneas que pudieran ser innecesarias, por describir algunos archivos que no necesitamos. 
+Comprobando que los archivos que ha generado el test se mantienen. La primera que corramos el (test)[https://www.nf-test.com/docs/running-tests/], se nos generará el archivo `modules/tool/tests/main.nf.test.snap` que contendrá la información de los archivos que se han generado. Este archivo se tiene que subir también al repositorio para asegurarnos de que la ejecución se mantiene estable.
 
-La función create-test-yml nos ejecutará el código directamente. No obstante, puede ser que tengamos errores de ejecución debido a errores en el código. Si queremos ejecutar el código de test podemos usar el siguiente comando:
+IMPORTANTE: al ejecutar el test se crearán archivos con la ejecución de Nextflow en la carpeta `.nf-test` de donde estemos ejecutando el test. Hay que comprobar que los archivos que se generan en la ejecución son los correctos antes de subir el código al repositorio. 
 
-```
- nextflow run tests/modules/tool/subtool/ -entry test_tool_subtool -c test.config -profile docker -resume   
- ```
- `tests/modules/tool/subtool/` es la carpeta del archivo de test que querramos probar. `-entry` nos marca el workflow del archivo test que queremos ejecutar. Este paso correrá el script en la carpeta base, generando cada proceso una carpeta en el directorio `work`, lo que nos facilitará depurar errores en nuestro código. 
- 
+### Archivo tests/modules/tests/tags.yml
+
+Este archivo contiene enlace a otros módulos que sean necesarios para hacer los tests. Solo hay que editarlo si es necesario generar archivos previos antes de correr el test. 
 
 ## Finalizar módulo
 
-Una vez cumplidos todos estos pasos, ya podremos hacer un PR con los nuevos archivos, como está explicado en el [README](https://github.com/yocra3/structural_variants_ciberer/blob/master/README.md) principal. Si el PR se acepta, se cerrará el issue correspondiente.
+Una vez cumplidos todos estos pasos, ya podremos hacer un PR con los nuevos archivos. Si el PR se acepta, se cerrará el issue correspondiente.
