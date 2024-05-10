@@ -10,24 +10,16 @@ La metodología de trabajo consiste en realizar diferentes tares que se encuentr
 
 Una vez hemos decidido en qué issue queremos trabajar, debemos [asignarnos al issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/managing-issues/assigning-issues-and-pull-requests-to-other-github-users#assigning-an-individual-issue-or-pull-request). La asignación de los issues sirve para que el resto de colaboradores sepamos en qué issues se están trabajando y evitar duplicar trabajo. 
 
-A continuación, ya podemos trabajar en resolver el issue en cuestión. En la wiki, encontraréis más información sobre como implementar [módulos](https://github.com/yocra3/structural_variants_ciberer/blob/master/docs/new_modules.md) y [subworkflows](https://github.com/yocra3/structural_variants_ciberer/blob/master/docs/new_subworkflows.md). 
+A continuación, ya podemos trabajar en resolver el issue en cuestión. En la wiki, encontraréis más información sobre como implementar [módulos](https://github.com/CIBERER/GdTBioinfo-nf-cnvs/wiki/Nuevos-m%C3%B3dulos). La implementación de subworkflows es muy similar, usando las herramientas de nf-core relacionadas con los subworkflows.
 
-El repositorio incluye algunos issues resueltos que también sirven de ejemplo. Así, tenemos un [issue de ejemplo](https://github.com/yocra3/structural_variants_ciberer/issues/1) sobre como hacer un módulo con su correspondiente [pull request](https://github.com/yocra3/structural_variants_ciberer/pull/6), donde podemos ver los archivos generados. Lo mismo tenemos para los subworklows: [issue](https://github.com/yocra3/structural_variants_ciberer/issues/10) y [pull request](https://github.com/yocra3/structural_variants_ciberer/pull/11). Añadir una nueva pipeline requerirá editar el archivo principal. Este procedimiento está en proceso de definición, por lo que aún no hay ni ejemplos ni guías.
+Para poder mantener la estabilidad del repositorio, las aportaciones se harán creando ramas y haciendo pull request a la rama devel. Tenéis más información del proceso [aquí](https://github.com/CIBERER/GdTBioinfo-nf-cnvs/wiki/How-to-contribute).
 
-
-Para poder mantener la estabilidad del repositorio, es muy importante que las aportaciones se hagan en un repositorio personal desde el que podemos hacer un pull request (PR) a este repositorio. Para ello, hay que seguir los siguientes pasos, explicados con detalle en el siguiente [enlace](https://www.freecodecamp.org/espanol/news/como-hacer-tu-primer-pull-request-en-github/):
-
-1. Hacer un fork del repositorio
-2. Crear una rama con un nombre que identifique al issue
-3. Solucionar el issue
-4. Hacer un pull request (PR) a este repositorio. 
-
-Es importante que el PR lo hagamos a la rama devel. Así, podremos ir añadiendo poco a poco nuevas funcionalidades sin riesgo de afectar al funcionamento de la pipeline. El PR lo revisaremos los coordinadores del proyecto para asegurarnos que todo es correcto. Una vez el PR está aceptado, se cerrará el issue. Preferiblemente, cada issue debe tener su PR, para así facilitar la revisión e integración de nuevo código.
+Finalmente, hemos definido unas [guías](https://github.com/CIBERER/GdTBioinfo-nf-cnvs/wiki/Pipeline-Implementation-Guidelines) de la estructura que tiene que tener el código que implementemos en este repositorio. Es muy recomendable leer estas guías antes de empezar a programar.
 
 ## ¿Por dónde empiezo?
 
 Hemos preparado una pequeña introducción a Nextflow que os servirá para poder empezar a trabajar. En el [repositorio](https://github.com/yocra3/nextflow_introduction/) encontraréis una presentación powerpoint y unos cuántos ejemplos de scripts en nextflow. Estos scripts se pueden ejecutar y servirán para profundizar en el aprendizaje. En la presentación se incluyen diferentes enlaces con otros recursos para seguir aprendiendo.
 
-Si ya tenemos conocimiento de nextflow, el siguiente paso es empezar a implementar un [módulo](https://github.com/yocra3/structural_variants_ciberer/blob/master/docs/new_modules.md). Los módulos implican principalmente la definición de un proceso y la implementación de los tests. La implementación de los tests comporta definir canales y ejecutar procesos. Por lo tanto, aprenderemos a trabajar con las dos partes principales de nextflow, en un escenario simple.
+Si ya tenemos conocimiento de nextflow, el siguiente paso es empezar a implementar un [módulo](https://github.com/CIBERER/GdTBioinfo-nf-cnvs/wiki/Nuevos-m%C3%B3dulos). Los módulos implican principalmente la definición de un proceso y la implementación de los tests. La implementación de los tests comporta definir canales y ejecutar procesos. Por lo tanto, aprenderemos a trabajar con las dos partes principales de nextflow, en un escenario simple.
 
-Finalmente, ya podremos pasar a definir [subworkflows](https://github.com/yocra3/structural_variants_ciberer/blob/master/docs/new_subworkflows.md). Los subworkflows implican diferentes procesos y habitualmente requirirán el manejo y transformación de canales, tareas de mayor complejidad.
+Finalmente, ya podremos pasar a definir subworkflows. Los subworkflows implican diferentes procesos y habitualmente requirirán el manejo y transformación de canales, tareas de mayor complejidad.
