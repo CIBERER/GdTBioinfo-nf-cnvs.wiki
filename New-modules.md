@@ -149,7 +149,7 @@ This file contains the Bioconda environment for the module. In general, no editi
 ### File modules/tool/tests/main.nf.test
 
 In this file, we will add [nf-test](https://nf-co.re/docs/contributing/modules#writing-nf-test-tests) tests to test our module. This file has two sections: `when` and `then`. 
-* `when` is used to specify the module's input. We have created a repository in [Zenodo](https://zenodo.org/records/11119470) with data that can be used to test the pipelines.
+* `when` is used to specify the module's input. We have created a repository in [Zenodo](https://zenodo.org/records/11608580) with data that can be used to test the pipelines.
 
 You can also use the test files distributed by [nf-core](https://github.com/nf-core/test-datasets/tree/modules). In the README, we can see the available files and a brief description. Keep in mind that these files have been included as minimal samples to ensure the code runs without errors and not to obtain significant results. To access the data, you can use the `params.test_data` dictionary defined in the `tests/config/test_data.config` file. If preprocessed files are needed, you can include an additional step in the workflow. For example, if we are implementing a module to index a BAM, but only have fastqs, we could first generate the BAM and then test if the index is generated.
 
